@@ -1,0 +1,1 @@
+<div id="mcf-preview-panel"></div>

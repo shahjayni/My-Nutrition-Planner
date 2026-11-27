@@ -1,0 +1,66 @@
+.mcf-np-help-text {
+  max-width: 760px;
+  color: #50575e;
+}
+
+.mcf-np-table input[type="text"],
+.mcf-np-table input[type="number"],
+.mcf-np-table select {
+  width: 100%;
+}
+
+.mcf-np-table th {
+  font-weight: 700;
+}
+
+.mcf-add-row {
+  margin-top: 12px !important;
+}
+
+.mcf-np-form-table input[type="text"],
+.mcf-np-form-table input[type="number"],
+.mcf-np-form-table select {
+  width: 100%;
+  max-width: 420px;
+}
+
+.mcf-np-shortcode {
+  margin-top: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+}
+
+.mcf-macro-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0 18px;
+}
+
+.mcf-macro-card {
+  padding: 12px;
+  border: 1px solid #dcdcde;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.mcf-macro-card span {
+  display: block;
+  color: #646970;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mcf-macro-card strong {
+  display: block;
+  margin-top: 4px;
+  color: #1d1028;
+  font-size: 18px;
+  line-height: 1.1;
+}
+
+#mcf_plan_totals h4 {
+  margin: 14px 0 6px;
+}

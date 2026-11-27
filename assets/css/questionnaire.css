@@ -1,0 +1,1318 @@
+/*
+|--------------------------------------------------------------------------
+| Layout
+|--------------------------------------------------------------------------
+*/
+
+/* Global CSS Variables */
+:root {
+    --mcf-yellow-color: #FBCC34;
+    --mcf-white-color: #FFFFFF;
+    --mcf-border-color: #FFF8DE24;
+    --mcf-yellow-border-color: #FBCC3480;
+    --mcf--pills-background-color: #03000660;
+    --mcf-text-color: #030006;
+    --mcf-text-light: #C8B9D8;
+    --mcf-yellow-hover: #ffd84f;
+    --mcf-dark-purple: #2E1D49;
+    --mcf-dark-grey: #666666;
+    --mcf-path-bg: #0b090d;
+    --mcf-yellow-shadow: #ffcc3340;
+}
+
+.path-progress {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 15px 17px;
+    background: var(--mcf-path-bg);
+    border: 1px solid var(--mcf-border-color);
+    border-radius: 20px;
+    color: var(--mcf-white-color);
+    font-family: inherit;
+}
+
+.path-progress *,
+.path-progress *::before,
+.path-progress *::after {
+    box-sizing: border-box;
+}
+
+.path-progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 5px;
+}
+
+.path-progress-title {
+    color: var(--mcf-yellow-color);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    line-height: 1.2;
+}
+
+.path-progress-status {
+    color: var(--mcf-text-light);
+    font-size: 13px;
+    line-height: 1.2;
+}
+
+.path-progress-steps {
+    position: relative;
+    display: flex;
+    width: 100%;
+}
+
+.path-progress-line {
+    position: absolute;
+    top: 18px;
+    left: 12.5%;
+    right: 12.5%;
+    height: 2px;
+    background: var(--mcf-border-color);
+    z-index: 0;
+}
+
+.path-step {
+    position: relative;
+    z-index: 1;
+    flex: 1 1 25%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.path-step-circle {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--mcf-border-color);
+    border-radius: 50%;
+    background: var(--mcf-path-bg);
+    color: var(--mcf-text-light);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.path-step-label {
+    margin-top: 5px;
+    color: var(--mcf-text-light);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+/* Completed step */
+.path-step.completed .path-step-circle {
+    background: var(--mcf-yellow-color);
+    border-color: var(--mcf-yellow-color);
+    color: var(--mcf-text-color);
+    font-size: 19px;
+}
+
+.path-step.completed .path-step-label {
+    color: var(--mcf-text-light);
+}
+
+/* Current active step */
+.path-step.active .path-step-circle {
+    border-color: var(--mcf-yellow-color);
+    color: var(--mcf-yellow-color);
+    box-shadow: 0 0 0 0px var(--mcf-path-bg),
+                0 0 0 5px var(--mcf-yellow-shadow);
+}
+
+.path-step.active .path-step-label {
+    color: var(--mcf-white-color);
+    font-weight: 800;
+}
+
+.mcf-questionnaire{
+    display:flex;
+    gap:20px;
+    align-items:flex-start;
+    max-width:1400px;
+    margin:20px auto;
+    justify-content: space-between;
+}
+.mcf-left{
+    flex:0 0 67%;
+    background-color: transparent;
+    background-image: radial-gradient(at top left, var(--mcf-dark-purple) 0%, var(--mcf-path-bg) 60%);
+    border: 1px solid var( --mcf-border-color );
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 15px 40px rgba(0,0,0,.08);
+}
+.mcf-right{
+    flex:0 0 31%;
+}
+/*
+|--------------------------------------------------------------------------
+| Questions
+|--------------------------------------------------------------------------
+*/
+.mcf-question-group {
+    display: flex;
+    flex-flow: wrap;
+    justify-content: space-between;
+}
+.mcf-question-group .mcf-sub-question {
+	width: 30%;
+	float: left;
+	margin-bottom: 30px;
+}
+.mcf-sub-question h4 {
+    font-size: 16px !important;
+}
+.mcf-question-number{
+    display:inline-block;
+    font-size:13px;
+    font-weight:600;
+    color:var( --mcf-yellow-color );
+    margin-bottom:10px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+}
+.mcf-question h2{;
+    margin:0 0 30px;
+    color:var( --mcf-white-color );
+    margin-bottom: 5px;
+    font-size: 30px !important;
+}
+/*
+|--------------------------------------------------------------------------
+| Pills
+|--------------------------------------------------------------------------
+*/
+.mcf-pill-group{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+    justify-content: flex-start;
+}
+.mcf-pill, .mcf-pill-multiselect{
+    appearance:none;
+    border:none;
+    border:2px solid var(--mcf-border-color) !important;
+    border-radius:15px !important;
+    padding:10px 28px !important;
+    font-size:16px !important;
+    font-weight:600 !important;
+    cursor:pointer;
+    transition:.25s;
+	background: var(--mcf--pills-background-color) !important;
+	color: var(--mcf-white-color) !important;
+	width: 48% !important;
+	line-height: 2;
+	text-align: left !important;
+}
+.mcf-pill:has(.mcf-pill-description) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    text-align: left;
+    min-height: 90px;
+    padding: 18px 20px;
+    position: relative;
+}
+.mcf-pill:hover, .mcf-pill-multiselect:hover{
+    border: 1px solid var(--mcf-yellow-border-color) !important;
+}
+.mcf-pill.active, .mcf-pill-multiselect.active{
+    background:var(--mcf-yellow-color) !important;
+    color:var(--mcf-text-color) !important;
+}
+.mcf-pill:has(.mcf-pill-description) .mcf-pill-label {
+    line-height: 1.2;
+}
+.mcf-pill-3-columns .mcf-pill {
+    width: 32% !important;
+}
+ .mcf-pill-label {
+    display: block;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 2;
+}
+.mcf-pill-description {
+    display: block;
+    font-size: 13px;
+    font-weight: normal;
+    white-space: normal;
+    line-height: 1.2;
+}
+/*
+|--------------------------------------------------------------------------
+| Number Input
+|--------------------------------------------------------------------------
+*/
+.mcf-number-group{
+    display:flex;
+    align-items:center;
+    max-width:220px;
+    border:1px solid var(--mcf-border-color);
+    border-radius:15px;
+    overflow:hidden;
+}
+.mcf-number-group input{
+    width:100%;
+    border:none;
+    padding:16px 20px;
+    outline:none;
+	background: var(--mcf--pills-background-color);
+	border: none !important;
+	color: var(--mcf-white-color);
+}
+.mcf-number-group span{
+    padding-right:20px;
+    font-weight:600;
+    color:var(--mcf-border-color);
+}
+.mcf-field-error {
+    color: var(--mcf-yellow-border-color);
+    font-size: 12px;
+    margin-top: 5px;
+    display: none;
+}
+.mcf-invalid {
+    border-color: var(--mcf-yellow-border-color) !important;
+}
+.mcf-question-error, .mcf-inline-error {
+    display: block;
+    width: 100%;
+    padding: 12px 16px;
+    margin-top: 15px;
+    border: 1px solid #e5a3a3;
+    border-radius: 6px;
+    background: #fff3f3;
+    color: #c62828;
+    font-size: 14px;
+    line-height: 1.5;
+}
+.mcf-question-error:empty {
+    display: none;
+}
+/*
+|--------------------------------------------------------------------------
+| Recommendation Card
+|--------------------------------------------------------------------------
+*/
+.mcf-recommendation-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    background: #21102f;
+    border: 1px solid var(--mcf-yellow-color);
+    border-radius: 20px;
+    color: var(--mcf-white-color);
+}
+.mcf-recommendation-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;    
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--mcf-yellow-color);
+    color: var(--mcf-text-color);
+}
+.mcf-recommendation-icon svg {
+    width: 15px;
+    height: 15px;
+    display: block;
+}
+.mcf-recommendation-content {
+    flex: 1;
+}
+.mcf-recommendation-content h4 {
+    margin: 4px 0 8px;
+    color: var(--mcf-white-color);
+    font-size: 18px;
+    font-weight: 700;
+}
+.mcf-recommendation-content p {
+    margin: 0 0 12px;
+    color: var(--mcf-white-color);
+    font-size: 16px;
+    line-height: 1.6;
+}
+.mcf-use-recommendation {
+    padding: 10px 16px !important;
+    background: transparent !important;
+    border: 1px solid var(--mcf-yellow-color) !important;
+    border-radius: 30px !important;
+    color: var(--mcf-yellow-color) !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+.mcf-use-recommendation:hover {
+    background: var(--mcf-yellow-color) !important;
+    color: var(--mcf-text-color) !important;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Recommended Pill Badge
+|--------------------------------------------------------------------------
+*/
+.mcf-pill.mcf-pill-recommended {
+    position: relative !important;
+    overflow: visible !important;
+}
+
+.mcf-recommended-badge {
+    position: absolute;
+    top: -13px;
+    right: 12px;
+    z-index: 5;
+    display: inline-block;
+    padding: 5px 11px;
+    background: #7526a8;
+    border: 1px solid var(--mcf-yellow-color);
+    border-radius: 20px;
+    color: var(--mcf-white-color);
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+}
+.privacy-notice {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 16px 20px;
+    background: #17131b;
+    border: 1px solid var(--mcf-border-color);
+    border-radius: 17px;
+    box-sizing: border-box;
+}
+.privacy-notice-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--mcf-yellow-color);
+    flex-shrink: 0;
+}
+.privacy-notice-icon svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+}
+.privacy-notice-text {
+    color: var(--mcf-white-color);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+/*
+|--------------------------------------------------------------------------
+| Select Input
+|--------------------------------------------------------------------------
+*/
+.mcf-question-group .mcf-sub-question:has(.mcf-select[data-field="activity"]) {
+    width:100%;
+}
+.mcf-select{
+    width:100%;
+    padding:0.7rem 1rem;
+    border:1px solid var(--mcf-border-color);
+    border-radius:15px;
+	background: var(--mcf--pills-background-color);
+    outline:none;
+    transition:.25s;
+	color: var(--mcf-white-color);
+}
+.mcf-select:focus{
+    border-color:var(--mcf-border-color);
+}
+.mcf-select option{
+    background:var(--mcf-text-color);
+	color:var(--mcf-white-color);
+}
+/*
+|--------------------------------------------------------------------------
+| Preview Panel
+|--------------------------------------------------------------------------
+*/
+#mcf-preview-panel{
+    position:sticky;
+    top:120px;
+}
+.mcf-preview-wrapper {
+    border: 1px solid var( --mcf-border-color );
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 15px 40px rgba(0,0,0,.08);
+	background: var(--mcf-path-bg);
+}
+.mcf-preview-wrapper h3{
+    margin:0 0 25px;
+    font-size:24px;
+    color: var(--mcf-white-color);
+}
+.mcf-preview-list{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+.mcf-preview-row{
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+    border-bottom:1px solid var( --mcf-border-color );
+}
+.mcf-preview-row:last-child, .mcf-preview-row:nth-last-child(2) , .mcf-preview-row:nth-last-child(3){
+    border:none;
+    padding-bottom:0;
+}
+.mcf-preview-label{
+    font-size:14px;
+}
+.mcf-preview-value{
+    font-weight:700;
+    color:var(--mcf-white-color);
+    font-size: 14px;
+}
+.eat-tab-target {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	width: 100%;
+	border: 1px solid var( --mcf-yellow-color) !important;
+    border-radius: 15px;
+    padding: 15px;
+	
+	h3 {
+		font-size: 14px !important;
+		text-transform: uppercase;
+		color: var( --mcf-yellow-color);
+		margin: 0;
+	}
+	
+	.calories {
+		color: var( --mcf-yellow-color);
+    	font-size: 26px;
+	}
+	.classifications {
+		display: flex;
+		justify-content: space-between;
+		
+		div {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+		}
+		span {
+			font-size: 10px;
+		}
+	}
+}
+/*
+|--------------------------------------------------------------------------
+| Step-by-Step Questions
+|--------------------------------------------------------------------------
+*/
+.mcf-question-steps {
+    position: relative;
+    margin-bottom: 20px;
+}
+/*
+|--------------------------------------------------------------------------
+| Hide all questions by default
+|--------------------------------------------------------------------------
+*/
+.mcf-question-steps .mcf-question {
+    display: none;
+    margin-bottom: 0;
+}
+/*
+|--------------------------------------------------------------------------
+| Show only active question
+|--------------------------------------------------------------------------
+*/
+.mcf-question-steps .mcf-question.is-active {
+    display: block;
+    animation: mcfQuestionFadeIn 0.35s ease;
+}
+/*
+|--------------------------------------------------------------------------
+| Question Animation
+|--------------------------------------------------------------------------
+*/
+@keyframes mcfQuestionFadeIn {
+    from {
+        opacity: 0;
+        transform: translateX(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+/*
+|--------------------------------------------------------------------------
+| Hide question number inside individual question
+|--------------------------------------------------------------------------
+|
+| We already have the question number in the progress header.
+|
+|--------------------------------------------------------------------------
+*/
+.mcf-question-steps .mcf-question > .mcf-question-number {
+    display: none;
+}
+/*
+|--------------------------------------------------------------------------
+| Navigation
+|--------------------------------------------------------------------------
+*/
+.mcf-question-navigation {
+    align-items: center;
+    padding-top: 25px;
+    border-top: 1px solid var(--mcf-border-color);
+    width: 100%;
+    float: left;
+}
+/*
+|--------------------------------------------------------------------------
+| Navigation Buttons
+|--------------------------------------------------------------------------
+*/
+.mcf-nav-button {
+    appearance: none;
+    border: 0;
+    min-width: 110px;
+    padding: 14px 28px;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+.mcf-skip-button, .mcf-back-button {
+    background: none !important;
+    color: var(--mcf-text-light) !important;
+    border: none !important;
+    text-decoration: underline;
+    float: right;
+    position: relative;
+}
+/*
+|--------------------------------------------------------------------------
+| Next
+|--------------------------------------------------------------------------
+*/
+.mcf-next-button {
+    margin-left: auto;
+    background: var(--mcf-yellow-color);
+    color: var(--mcf-text-color) !important;
+    float: right;
+}
+.mcf-next-button:hover {
+    background-color: var(--mcf-yellow-hover) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(244, 197, 50, 0.20);
+}
+.mcf-next-button[disabled] {
+    opacity: .4;
+    cursor: not-allowed;
+}
+/*
+|--------------------------------------------------------------------------
+| Back
+|--------------------------------------------------------------------------
+*/
+.mcf-back-button {
+    float: left;
+}
+.mcf-back-button:before {
+    content: "\2190";
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+/*
+|--------------------------------------------------------------------------
+| Build Plan Button
+|--------------------------------------------------------------------------
+*/
+.mcf-next-button.mcf-build-plan {
+    background: var(--mcf-yellow-color);
+    position: relative;
+    padding-right: 35px;
+}
+.mcf-next-button.mcf-build-plan:after {
+    content: "\2192";
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+/*
+|--------------------------------------------------------------------------
+| Progress
+|--------------------------------------------------------------------------
+*/
+.mcf-question-progress {
+    width: 100%;
+    margin-bottom: 40px;
+}
+.mcf-question-progress-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+.mcf-question-number {
+    color: var(--mcf-yellow-color);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+.mcf-progress-bar {
+    width: 100%;
+    height: 8px;
+    background: var(--mcf-dark-purple);`
+    border-radius: 10px;
+    overflow: hidden;
+}
+.mcf-progress-fill {
+    height: 100%;
+    background: var(--mcf-yellow-color);
+    border-radius: 10px;
+    transition: width 0.4s ease;
+}
+.mcf-edit-button {
+    padding: 0px !important;
+    background: none !important;
+    border: none !important;
+    color: var(--mcf-yellow-color) !important;
+    font-size: 12px !important;
+    padding-left: 10px !important;
+}
+.mcf-plan-loading {
+    min-height: 470px;
+    padding: 70px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--mcf-white-color);
+    text-align: center;
+}
+
+.mcf-loading-spinner {
+    width: 80px;
+    height: 80px;
+    border: 6px solid var(--mcf-border-color);
+    border-right-color: var(--mcf-yellow-color);
+    border-radius: 50%;
+    animation: mcf-spin 1s linear infinite;
+    margin-bottom: 22px;
+}
+
+@keyframes mcf-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.mcf-plan-loading h2 {
+    font-size: 24px !important;
+    margin: 0 0 36px;
+    color: var(--mcf-white-color);
+}
+
+.mcf-loading-messages {
+    width: 100%;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    text-align: left;
+}
+
+.mcf-loading-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 18px;
+    line-height: 1.6;
+    /* Initially dimmed */
+    opacity: 0.25;
+
+    transition: opacity 0.5s ease;
+}
+
+.mcf-loading-item.is-active {
+    opacity: 1;
+}
+
+.mcf-loading-check {
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid var(--mcf-border-color);
+    background: transparent;
+    color: transparent;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.4s ease;
+}
+
+.mcf-loading-item.is-active .mcf-loading-check {
+    background: var(--mcf-yellow-color);
+    border-color: var(--mcf-yellow-color);
+}
+.mcf-loading-item.is-active .mcf-loading-check::after {
+    content: "";
+    width: 7px;
+    height: 12px;
+    border-right: 2px solid var(--mcf-text-color);
+    border-bottom: 2px solid var(--mcf-text-color);
+    transform: rotate(45deg);
+    position: absolute;
+    top: 6px;
+    left: 10px;
+}
+.mcf-loading-text {
+    transition: color 0.4s ease;
+}
+
+.mcf-loading-item.is-active .mcf-loading-text {
+    color: var(--mcf-white-color);
+}
+
+/* =========================================
+   NUTRITION PLAN LAYOUT
+========================================= */
+
+#mcf-plan-result {
+    width: 100%;
+    color: #f8f5ff;
+    font-family: inherit;
+}
+
+.mcf-plan-layout {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+.mcf-plan-heading {
+    margin-bottom: 14px;
+}
+.mcf-eyebrow {
+    color: #ffca28;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.mcf-plan-heading h2 {
+    color: #fff;
+    font-size: 28px;
+    line-height: 1.25;
+    margin: 0;
+}
+
+
+/* =========================================
+   STAT CARDS
+========================================= */
+
+.mcf-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.mcf-stat-card {
+    background: rgba(9, 6, 14, 0.7);
+    border: 1px solid #30243b;
+    border-radius: 14px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.mcf-stat-card span {
+    color: #b7a6d1;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.mcf-stat-card strong {
+    color: #ffca28;
+    font-size: 21px;
+    line-height: 1.2;
+}
+
+.mcf-stat-card small {
+    color: #b7a6d1;
+    font-size: 11px;
+}
+
+
+/* =========================================
+   PERSONALIZED REASONS
+========================================= */
+
+.mcf-reasons {
+    margin-top: 16px;
+}
+
+.mcf-reasons h3,
+.mcf-registration h3 {
+    color: #fff;
+    font-size: 16px;
+    margin: 0 0 12px;
+}
+
+.mcf-reason-item {
+    padding: 12px 0;
+    border-bottom: 1px solid #30243b;
+}
+
+.mcf-reason-item:last-child {
+    border-bottom: 0;
+}
+
+.mcf-reason-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 12px;
+}
+
+.mcf-check {
+    color: #ffca28;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.mcf-reason-item p {
+    color: #b7a6d1;
+    font-size: 12px;
+    margin: 6px 0 0 18px;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   DAY PREVIEW
+========================================= */
+
+.mcf-day-preview {
+    background: #09060d;
+    border: 1px solid #30243b;
+    border-radius: 15px;
+    padding: 16px;
+    margin-top: 18px;
+}
+
+.mcf-day-preview h3 {
+    color: #fff;
+    font-size: 17px;
+    margin: 0 0 15px;
+}
+
+.mcf-preview-section {
+    margin-top: 14px;
+}
+
+.mcf-preview-section h4 {
+    color: #fff;
+    font-size: 13px;
+    margin: 0 0 8px;
+}
+
+.mcf-preview-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid #29212f;
+    color: #c9b9e2;
+    font-size: 12px;
+}
+
+.mcf-preview-row:last-child {
+    border-bottom: 0;
+}
+
+.mcf-preview-row strong {
+    color: #fff;
+    white-space: nowrap;
+}
+
+.mcf-muted {
+    color: #b7a6d1;
+    font-size: 12px;
+}
+
+.mcf-day-totals {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    border-top: 1px solid #30243b;
+    padding-top: 12px;
+    margin-top: 12px;
+    font-size: 12px;
+    color: #b7a6d1;
+}
+
+.mcf-day-totals strong {
+    color: #ffca28;
+    text-align: right;
+}
+
+
+/* =========================================
+   ANSWERS SIDEBAR
+========================================= */
+
+.mcf-plan-sidebar {
+    position: sticky;
+    top: 20px;
+}
+
+.mcf-answers-card {
+    background: #17121b;
+    border: 1px solid #30243b;
+    border-radius: 17px;
+    padding: 16px;
+}
+
+.mcf-answers-card h3 {
+    color: #fff;
+    font-size: 14px;
+    margin: 0 0 10px;
+}
+
+.mcf-answer-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px 0;
+    border-top: 1px solid #30243b;
+    font-size: 11px;
+}
+
+.mcf-answer-row span {
+    color: #b7a6d1;
+}
+
+.mcf-answer-row strong {
+    color: #fff;
+    text-align: right;
+    max-width: 58%;
+}
+
+.mcf-sidebar-note {
+    color: #b7a6d1;
+    font-size: 11px;
+    line-height: 1.6;
+    border-top: 1px solid #30243b;
+    padding-top: 12px;
+    margin: 0;
+}
+
+
+/* =========================================
+   REGISTRATION
+========================================= */
+
+.mcf-registration {
+    margin: 24px -8px -8px;
+    padding: 16px 8px 8px;
+}
+
+.mcf-registration > p {
+    color: #b7a6d1;
+    font-size: 12px;
+    margin: -5px 0 16px;
+}
+
+.mcf-form-group {
+    margin-bottom: 14px;
+}
+
+.mcf-form-group label {
+    display: block;
+    color: #c9b9e2;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.mcf-form-group input {
+    width: 100%;
+    height: 43px;
+    padding: 0 12px;
+    background: #17121b;
+    border: 1px solid #42344c;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 13px;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.mcf-form-group input:focus {
+    border-color: #ffca28;
+}
+
+.mcf-form-group small {
+    display: block;
+    color: #b7a6d1;
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+.mcf-checkbox-group {
+    margin: 15px 0;
+}
+
+.mcf-checkbox-group label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: #c9b9e2;
+    font-size: 11px;
+    line-height: 1.6;
+    cursor: pointer;
+}
+
+.mcf-checkbox-group input {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+    margin: 2px 0 0;
+    accent-color: #ffca28;
+}
+
+.mcf-checkbox-group a {
+    color: #ffca28;
+    font-weight: 700;
+}
+
+.mcf-start-button {
+    width: 100%;
+    min-height: 46px;
+    border: 0;
+    border-radius: 30px;
+    background: #ffca28;
+    color: #09060d;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: 0.2s ease;
+}
+
+.mcf-start-button:hover {
+    background: #ffda55;
+    box-shadow: 0 0 20px rgba(255, 202, 40, 0.3);
+}
+
+.mcf-start-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.mcf-register-message {
+    font-size: 12px;
+    margin: 10px 0;
+}
+
+.mcf-register-message.error {
+    color: #ff795f;
+}
+
+.mcf-register-message.success {
+    color: #69d99a;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Responsive
+|--------------------------------------------------------------------------
+*/
+@media(max-width:991px){
+    .mcf-questionnaire{
+        flex-direction:column;
+    }
+    .mcf-left, .mcf-right{
+        flex:0 0 100%;
+        width:100%;
+        padding: 20px 15px;
+    }
+    .mcf-right {
+        padding: 0px;
+    }
+    #mcf-preview-panel{
+        position:relative;
+        top:0;
+    }
+    .mcf-question-progress-top {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 767px) {
+    .mcf-pill, .mcf-pill-multiselect, .mcf-pill-3-columns .mcf-pill {
+        width:100% !important;
+        justify-content:center;
+    }
+    .mcf-question-group .mcf-sub-question {
+        width:100% !important;
+        margin-bottom: 10px;
+    }
+    .mcf-number-group{
+        max-width:100%;
+    }
+    .mcf-question {
+        padding: 10px;
+    }
+    .mcf-question h2 {
+        font-size: 28px !important;
+    }
+    .mcf-question-navigation {
+        padding-top: 20px;
+    }
+    .mcf-nav-button {
+        min-width: 90px;
+    }
+    .mcf-preview-wrapper {
+        padding: 20px 15px;
+    }
+    .privacy-notice {
+        padding: 13px 14px;
+        gap: 11px;
+        border-radius: 14px;
+    }
+    .privacy-notice-text {
+        font-size: 14px;
+    }
+    .mcf-plan-layout {
+        grid-template-columns: 1fr;
+    }
+    .mcf-plan-sidebar {
+        position: static;
+    }
+    .mcf-plan-heading h2 {
+        font-size: 23px !important;
+    }
+    .mcf-stat-card strong {
+        font-size: 19px;
+    }
+    .mcf-registration {
+        margin-top: 20px;
+    }
+    .mcf-plan-loading {
+        padding: 30px 10px;
+    }
+}
+
+@media (max-width: 600px) {
+    .path-progress {
+        padding: 17px 12px 14px;
+        border-radius: 15px;
+    }
+
+    .path-progress-header {
+        margin-bottom: 18px;
+    }
+
+    .path-progress-title,
+    .path-progress-status {
+        font-size: 11px;
+    }
+
+    .path-progress-title {
+        letter-spacing: 1px;
+    }
+
+    .path-progress-line {
+        top: 15px;
+    }
+
+    .path-step-circle {
+        width: 32px;
+        height: 32px;
+        font-size: 12px;
+    }
+
+    .path-step.completed .path-step-circle {
+        font-size: 16px;
+    }
+
+    .path-step-label {
+        white-space: normal;
+        font-size: 10px;
+        line-height: 1.35;
+        margin-top: 10px;
+        padding: 0 2px;
+    }
+
+    .path-step.active .path-step-circle {
+        box-shadow: 0 0 0 3px var(--mcf-path-bg),
+                    0 0 0 4px var(--mcf-yellow-shadow);
+    }
+    .mcf-recommendation-card {
+        padding: 15px;
+        gap: 10px;
+    }
+
+    .mcf-recommendation-icon {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+        font-size: 20px;
+    }
+
+    .mcf-recommendation-content h4 {
+        font-size: 16px;
+    }
+
+    .mcf-recommendation-content p {
+        font-size: 14px;
+    }
+}
+/* =========================================================
+   STEP BY STEP QUESTIONNAIRE
+   ========================================================= */
+
+/* Hide the question number inside each card.
+   The main progress header handles this now. */
+.mcf-question-steps .mcf-question > .mcf-question-number {
+    display: none;
+}
