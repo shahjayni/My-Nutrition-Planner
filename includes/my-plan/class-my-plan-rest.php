@@ -110,7 +110,19 @@ final class MCF_My_Plan_REST {
     }
 
     public static function can_access() {
-        return mcf_my_plan_user_has_access();
+        if ( ! is_user_logged_in() ) {
+            return new WP_Error( 'mcf_not_logged_in', 'Please log in.', array( 'status' => 401 ) );
+        }
+
+        if ( mcf_my_plan_user_status() === 'paused' ) {
+            return new WP_Error( 'mcf_paused', 'Your plan is paused.', array( 'status' => 403 ) );
+        }
+
+        if ( ! mcf_my_plan_user_has_access() ) {
+            return new WP_Error( 'mcf_no_access', 'An active membership is required.', array( 'status' => 403 ) );
+        }
+
+        return true;
     }
 
     public static function today() {
@@ -297,3 +309,4 @@ final class MCF_My_Plan_REST {
         return rest_ensure_response( array( 'saved' => true ) );
     }
 }
+

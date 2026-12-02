@@ -3,21 +3,27 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 ?>
+
+<?php
+$user = wp_get_current_user();
+$initial = $user->exists() ? mb_substr( $user->display_name, 0, 1 ) : 'M';
+?>
+
 <div class="mcf-my-plan" data-mcf-my-plan>
     <header class="mcf-mp-topbar">
         <div>
             <p class="mcf-mp-eyebrow">My Central Fitness</p>
             <h1 data-title>Today</h1>
         </div>
-        <div class="mcf-mp-member" aria-label="Member menu">M</div>
+        <button class="mcf-mp-member" type="button" aria-label="Open Me tab" data-tab-link="me"><?php echo esc_html( strtoupper( $initial ) ); ?></button>
     </header>
 
     <nav class="mcf-mp-nav" aria-label="My Plan">
-        <a href="/my-plan/" data-tab="today" aria-current="page">Today</a>
-        <a href="/my-plan/plan" data-tab="plan">Plan</a>
-        <a href="/my-plan/shop" data-tab="shop">Shop</a>
-        <a href="/my-plan/learn" data-tab="learn">Learn</a>
-        <a href="/my-plan/me" data-tab="me">Me</a>
+        <a href="<?php echo esc_url( home_url( '/my-plan' ) ); ?>" data-tab="today" aria-current="page">Today</a>
+        <a href="<?php echo esc_url( home_url( '/my-plan/plan' ) ); ?>" data-tab="plan">Plan</a>
+        <a href="<?php echo esc_url( home_url( '/my-plan/shop' ) ); ?>" data-tab="shop">Shop</a>
+        <a href="<?php echo esc_url( home_url( '/my-plan/learn' ) ); ?>" data-tab="learn">Learn</a>
+        <a href="<?php echo esc_url( home_url( '/my-plan/me' ) ); ?>" data-tab="me">Me</a>
     </nav>
 
     <main class="mcf-mp-main">

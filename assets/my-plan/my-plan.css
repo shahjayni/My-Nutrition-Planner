@@ -16,7 +16,15 @@
 }
 
 .mcf-my-plan * { box-sizing: border-box; }
-
+.mcf-my-plan a:focus-visible,
+.mcf-my-plan button:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+.mcf-my-plan [hidden] {
+    display: none !important;
+}
 .mcf-mp-topbar {
     display: flex;
     align-items: center;
@@ -47,8 +55,8 @@
 .mcf-mp-member {
     display: grid;
     place-items: center;
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
     border: 1px solid var(--hair);
     border-radius: 50%;
     background: var(--card);
@@ -212,6 +220,41 @@
     }
 }
 
+@media (max-width: 1023px) {
+    .mcf-mp-nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 30;
+        justify-content: space-around;
+        overflow: visible;
+        padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+        background: rgba(3, 0, 6, .96);
+        border-top: 1px solid var(--hair);
+        border-bottom: 0;
+        backdrop-filter: blur(8px);
+    }
+
+    .mcf-mp-nav a {
+        flex: 1 1 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 8px 6px;
+        text-align: center;
+    }
+
+    .mcf-mp-main {
+        padding-bottom: calc(96px + env(safe-area-inset-bottom));
+    }
+
+    .mcf-mp-help {
+        bottom: calc(84px + env(safe-area-inset-bottom));
+    }
+}
+
 @media (min-width: 1024px) {
     .mcf-my-plan {
         display: grid;
@@ -237,6 +280,11 @@
         width: 100%;
         border-radius: 12px;
     }
+    .mcf-mp-nav .mcf-mp-back {
+        margin-top: auto;
+        color: var(--body);
+        opacity: .8;
+    }
 
     .mcf-mp-main {
         grid-column: 2;
@@ -249,5 +297,10 @@
 
     .mcf-mp-next {
         grid-column: span 2;
+    }
+}
+@media (min-width: 1600px) {
+    .mcf-mp-main {
+        width: min(1400px, 100%);
     }
 }

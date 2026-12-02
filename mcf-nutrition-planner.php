@@ -24,14 +24,16 @@ require_once MCF_NP_PATH . 'includes/meals.php';
 require_once MCF_NP_PATH . 'includes/exercises.php';
 
 
-require_once MCF_NP_PATH . '/includes/my-plan/class-my-plan-loader.php';
-MCF_My_Plan_Loader::init();
+$mcf_my_plan_loader = MCF_NP_PATH . 'includes/my-plan/class-my-plan-loader.php';
+if (file_exists($mcf_my_plan_loader)) {
+    require_once $mcf_my_plan_loader;
+    MCF_My_Plan_Loader::init();
+}
 
 /* Assets */
 function mcf_np_admin_assets($hook) {
-    global $post_type;
-
-    if (!in_array($post_type, array('mcf_goal', 'mcf_ingredient', 'mcf_meal', 'mcf_exercise'), true)) {
+    $screen = get_current_screen();
+    if (!$screen || !in_array($screen->post_type, array('mcf_goal', 'mcf_ingredient', 'mcf_meal', 'mcf_exercise'), true)) {
         return;
     }
 
@@ -41,7 +43,11 @@ function mcf_np_admin_assets($hook) {
 add_action('admin_enqueue_scripts', 'mcf_np_admin_assets');
 
 function mcf_np_frontend_assets() {
-    wp_enqueue_style('mcf-np-frontend', MCF_NP_URL . 'assets/css/frontend.css', array(), MCF_NP_VERSION);
+    //wp_enqueue_style('mcf-np-frontend', MCF_NP_URL . 'assets/css/frontend.css', array(), MCF_NP_VERSION);
+    wp_enqueue_style('mcf-np-frontend', MCF_NP_URL . 'assets/css/frontend.css', array(), filemtime(MCF_NP_PATH . 'assets/css/frontend.css'));
 }
 add_action('wp_enqueue_scripts', 'mcf_np_frontend_assets');
+
+register_activation_hook( __FILE__, array( 'MCF_My_Plan_Loader', 'activate' ) );
+register_deactivation_hook( __FILE__, array( 'MCF_My_Plan_Loader', 'deactivate' ) );
 
